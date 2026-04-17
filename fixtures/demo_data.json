@@ -1,0 +1,67 @@
+[
+  {
+    "model": "core.sitesettings",
+    "pk": 1,
+    "fields": {
+      "site_name": "NovaShop",
+      "hero_title": "Sell smarter with Django",
+      "hero_subtitle": "Production-ready e-commerce starter with auth, blog, contact, cart, checkout, JWT API, PostgreSQL, Docker, and deploy configs.",
+      "updated_at": "2026-04-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 1,
+    "fields": {"name": "Electronics", "slug": "electronics"}
+  },
+  {
+    "model": "shop.category",
+    "pk": 2,
+    "fields": {"name": "Accessories", "slug": "accessories"}
+  },
+  {
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "name": "Nova Headphones",
+      "slug": "nova-headphones",
+      "description": "Premium wireless headphones with clean sound and modern design.",
+      "price": "129.99",
+      "image": "",
+      "stock": 25,
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-04-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+      "category": 2,
+      "name": "Nova Keyboard",
+      "slug": "nova-keyboard",
+      "description": "Minimal mechanical keyboard for developers and creators.",
+      "price": "89.99",
+      "image": "",
+      "stock": 40,
+      "is_active": true,
+      "is_featured": true,
+      "created_at": "2026-04-16T00:00:00Z"
+    }
+  },
+  {
+    "model": "blog.post",
+    "pk": 1,
+    "fields": {
+      "title": "How to launch your first Django store",
+      "slug": "launch-your-first-django-store",
+      "excerpt": "A quick guide to customizing products, checkout, and deployment.",
+      "content": "Use Django admin to add products, customize templates for branding, enable PostgreSQL in production, and deploy with Docker or Render.",
+      "image": "",
+      "is_published": true,
+      "created_at": "2026-04-16T00:00:00Z"
+    }
+  }
+]

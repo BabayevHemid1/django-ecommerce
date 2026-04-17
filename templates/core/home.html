@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Home | NovaShop{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="badge">Django E-Commerce</span>
+    <h1>{{ site_settings.hero_title|default:'Build, sell and scale with confidence' }}</h1>
+    <p>{{ site_settings.hero_subtitle|default:'Includes auth, cart, checkout, blog, contact, API, PostgreSQL, Docker, and deploy configs.' }}</p>
+
+    <div class="cta-row">
+      <a href="{% url 'shop:product_list' %}" class="btn">Shop now</a>
+      <a href="{% url 'blog:post_list' %}" class="btn btn-light">Read blog</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <h3>Included modules</h3>
+    <ul>
+      <li>User auth + dashboard</li>
+      <li>Catalog + cart + checkout</li>
+      <li>Blog + contact form</li>
+      <li>REST API + JWT</li>
+      <li>Docker + PostgreSQL + deploy files</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Featured Products</h2>
+  <div class="grid cards">
+    {% for product in featured_products %}
+      <article class="card">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+        {% endif %}
+
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description|truncatechars:90 }}</p>
+        <strong>${{ product.price }}</strong>
+
+        <div class="cta-row">
+          <a class="link" href="{{ product.get_absolute_url }}">View</a>
+          <a class="btn" href="{% url 'shop:add_to_cart' product.id %}">Add to cart</a>
+        </div>
+      </article>
+    {% empty %}
+      <p>Add featured products from admin.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Latest Articles</h2>
+  <div class="grid cards">
+    {% for post in latest_posts %}
+      <article class="card">
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.excerpt|default:post.content|truncatechars:110 }}</p>
+        <a class="link" href="{{ post.get_absolute_url }}">Read more</a>
+      </article>
+    {% empty %}
+      <p>Add blog posts from admin.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

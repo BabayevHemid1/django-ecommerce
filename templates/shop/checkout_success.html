@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Order Success{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <span class="badge">Success</span>
+  <h1>Order placed successfully</h1>
+
+  {% if order %}
+    <p><strong>Order ID:</strong> #{{ order.id }}</p>
+    <p><strong>Total:</strong> ${{ order.total }}</p>
+    <p><strong>Status:</strong> {{ order.status }}</p>
+    <p><strong>Email:</strong> {{ order.email }}</p>
+
+    {% if order.status == 'paid' %}
+      <p class="success-text">
+        ✅ Payment confirmed. Your order will be delivered soon.
+      </p>
+    {% else %}
+      <p class="warning-text">
+        ⏳ Waiting for payment confirmation...
+      </p>
+    {% endif %}
+  {% else %}
+    <p>Your order has been created.</p>
+  {% endif %}
+
+  <div class="cta-row">
+    <a href="{% url 'shop:product_list' %}" class="btn">Continue shopping</a>
+  </div>
+</section>
+{% endblock %}
