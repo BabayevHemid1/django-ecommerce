@@ -1,0 +1,49 @@
+<%- include('../partials/header', { title: 'Dashboard | NovaShop' }) %>
+
+<section class="page-header">
+  <h1>Customer Dashboard</h1>
+  <p>Manage your account profile and view previous orders.</p>
+</section>
+
+<div class="grid cards" style="margin-top: 24px;">
+  <div class="card">
+    <h3>Account Details</h3>
+    <p style="margin-top: 12px;"><strong>Username:</strong> <%= user.username %></p>
+    <p><strong>Email:</strong> <%= user.email %></p>
+    <% if (user.first_name || user.last_name) { %>
+      <p><strong>Name:</strong> <%= user.first_name %> <%= user.last_name %></p>
+    <% } %>
+  </div>
+
+  <div class="card" style="grid-column: span 2;">
+    <h3>Order History</h3>
+    <% if (orders && orders.length > 0) { %>
+      <div style="margin-top: 16px;">
+        <% orders.forEach(function(order) { %>
+          <div class="cart-row" style="padding: 12px 0;">
+            <div>
+              <strong>Order #<%= order.id %></strong>
+              <p style="color: var(--muted); margin: 2px 0; font-size: 0.9rem;">Date: <%= new Date(order.created_at).toLocaleDateString() %></p>
+              <p style="margin: 0; font-size: 0.9rem;">
+                Status: <span style="color: <%= order.status === 'paid' ? '#4ade80' : '#fbbf24' %>; text-transform: capitalize;"><%= order.status %></span>
+              </p>
+            </div>
+            <div style="text-align: right;">
+              <strong style="font-size: 1.15rem;">$<%= Number(order.total).toFixed(2) %></strong>
+              <div style="margin-top: 6px;">
+                <a class="link" href="/shop/checkout/success/<%= order.id %>">View details</a>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <p style="color: var(--muted); margin-top: 16px;">You haven't placed any orders yet.</p>
+      <div style="margin-top: 16px;">
+        <a class="btn" href="/shop">Start shopping</a>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

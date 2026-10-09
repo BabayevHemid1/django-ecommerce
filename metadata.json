@@ -1,0 +1,6 @@
+{
+  "name": "NovaShop - Django E-Commerce Migration",
+  "description": "Production-ready e-commerce store with catalog, cart, checkout, user authentication, blog, contact, and REST API migrated to Node.js Express & EJS.",
+  "permissions": [],
+  "capabilities": []
+}

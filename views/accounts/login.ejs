@@ -1,0 +1,26 @@
+<%- include('../partials/header', { title: 'Login | NovaShop' }) %>
+
+<section class="page-header">
+  <h1>Sign In to NovaShop</h1>
+  <p>Access your dashboard and order history.</p>
+</section>
+
+<form method="POST" action="/accounts/login" class="form-card" style="max-width: 480px; margin-top: 20px;">
+  <p>
+    <label for="username">Username or Email</label>
+    <input type="text" id="username" name="username" required placeholder="demo_user">
+  </p>
+
+  <p>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required placeholder="••••••••">
+  </p>
+
+  <button class="btn" type="submit" style="width: 100%; margin-top: 16px; cursor: pointer;">Sign In</button>
+
+  <p style="margin-top: 16px; text-align: center; color: var(--muted); font-size: 0.95rem;">
+    Don't have an account? <a class="link" href="/accounts/register">Create one here</a>
+  </p>
+</form>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,41 @@
+<%- include('../partials/header', { title: 'Register | NovaShop' }) %>
+
+<section class="page-header">
+  <h1>Create an Account</h1>
+  <p>Join NovaShop to track purchases and enjoy quick checkouts.</p>
+</section>
+
+<form method="POST" action="/accounts/register" class="form-card" style="max-width: 480px; margin-top: 20px;">
+  <p>
+    <label for="username">Username *</label>
+    <input type="text" id="username" name="username" required placeholder="Choose a username">
+  </p>
+
+  <p>
+    <label for="email">Email Address *</label>
+    <input type="email" id="email" name="email" required placeholder="name@example.com">
+  </p>
+
+  <p>
+    <label for="first_name">First Name</label>
+    <input type="text" id="first_name" name="first_name" placeholder="John">
+  </p>
+
+  <p>
+    <label for="last_name">Last Name</label>
+    <input type="text" id="last_name" name="last_name" placeholder="Doe">
+  </p>
+
+  <p>
+    <label for="password">Password *</label>
+    <input type="password" id="password" name="password" required placeholder="Choose a strong password">
+  </p>
+
+  <button class="btn" type="submit" style="width: 100%; margin-top: 16px; cursor: pointer;">Register</button>
+
+  <p style="margin-top: 16px; text-align: center; color: var(--muted); font-size: 0.95rem;">
+    Already registered? <a class="link" href="/accounts/login">Sign in</a>
+  </p>
+</form>
+
+<%- include('../partials/footer') %>

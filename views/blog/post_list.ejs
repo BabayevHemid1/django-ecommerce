@@ -1,0 +1,24 @@
+<%- include('../partials/header', { title: 'Blog | NovaShop' }) %>
+
+<section class="page-header">
+  <h1>Blog & News</h1>
+  <p>Articles, updates, and e-commerce guides.</p>
+</section>
+
+<div class="grid cards">
+  <% if (posts && posts.length > 0) { %>
+    <% posts.forEach(function(post) { %>
+      <article class="card">
+        <h3><%= post.title %></h3>
+        <p><%= post.excerpt || (post.content.length > 120 ? post.content.substring(0, 120) + '...' : post.content) %></p>
+        <div style="margin-top: 16px;">
+          <a class="link" href="/blog/<%= post.slug %>">Read full article &rarr;</a>
+        </div>
+      </article>
+    <% }); %>
+  <% } else { %>
+    <p>No posts published yet.</p>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

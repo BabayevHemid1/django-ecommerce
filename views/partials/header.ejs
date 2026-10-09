@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'NovaShop' %></title>
+  <meta name="description" content="Production-ready e-commerce store with catalog, cart, checkout, user authentication, blog, contact, and REST API.">
+  <meta property="og:title" content="<%= typeof title !== 'undefined' ? title : 'NovaShop' %>">
+  <meta property="og:description" content="Production-ready e-commerce store with catalog, cart, checkout, user authentication, blog, contact, and REST API.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" class="logo">NovaShop</a>
+
+      <nav class="nav-links">
+        <a href="/shop">Shop</a>
+        <a href="/blog">Blog</a>
+        <a href="/contact">Contact</a>
+        <a href="/shop/cart">Cart (<%= typeof cartCount !== 'undefined' ? cartCount : 0 %>)</a>
+
+        <% if (user) { %>
+          <a href="/accounts/dashboard">Dashboard</a>
+          <form method="POST" action="/accounts/logout" style="display:inline;">
+            <button type="submit" class="btn btn-primary" style="cursor:pointer;">Logout (<%= user.username %>)</button>
+          </form>
+        <% } else { %>
+          <a href="/accounts/login">Login</a>
+          <a href="/accounts/register">Register</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <% if (typeof messages !== 'undefined' && messages && messages.length > 0) { %>
+    <div class="container messages">
+      <% messages.forEach(function(msg) { %>
+        <div class="message <%= msg.type || 'info' %>">
+          <%= msg.text %>
+        </div>
+      <% }); %>
+    </div>
+  <% } %>
+
+  <main class="container">

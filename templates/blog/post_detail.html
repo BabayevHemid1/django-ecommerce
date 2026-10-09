@@ -1,9 +1,0 @@
-{% extends 'base.html' %}
-{% block title %}{{ post.title }}{% endblock %}
-{% block content %}
-<article class="form-card">
-  <span class="badge">Article</span>
-  <h1>{{ post.title }}</h1>
-  <p>{{ post.content|linebreaks }}</p>
-</article>
-{% endblock %}

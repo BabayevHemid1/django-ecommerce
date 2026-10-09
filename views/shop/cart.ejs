@@ -1,0 +1,48 @@
+<%- include('../partials/header', { title: 'Cart | NovaShop' }) %>
+
+<h1>Your Shopping Cart</h1>
+
+<div class="form-card" style="margin-top: 24px;">
+  <% if (items && items.length > 0) { %>
+    <% items.forEach(function(item) { %>
+      <div class="cart-row">
+        <div class="cart-left" style="display:flex; gap:16px; align-items:center;">
+          <% if (item.product.image) { %>
+            <img src="<%= item.product.image %>" alt="<%= item.product.name %>" class="cart-image" style="width:72px;height:72px;object-fit:cover;border-radius:8px;">
+          <% } %>
+
+          <div>
+            <strong style="font-size:1.1rem;"><%= item.product.name %></strong>
+            <p style="margin:4px 0; color:var(--muted);">Unit Price: $<%= Number(item.product.price).toFixed(2) %> &times; <%= item.quantity %></p>
+
+            <% if (item.product.stock > 0) { %>
+              <p class="stock in-stock" style="color: #4ade80; font-size:0.9rem;">In stock</p>
+            <% } else { %>
+              <p class="stock out-of-stock" style="color: #f87171; font-size:0.9rem;">Out of stock</p>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="cart-right" style="text-align:right;">
+          <strong style="display:block;font-size:1.2rem;margin-bottom:8px;">$<%= Number(item.subtotal).toFixed(2) %></strong>
+          <a class="link" href="/shop/cart/remove/<%= item.product.id %>" style="color:#f87171;">Remove</a>
+        </div>
+      </div>
+    <% }); %>
+
+    <hr style="margin:20px 0; border:0; border-top:1px solid var(--border);">
+
+    <div class="cart-summary" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+      <h3 style="font-size:1.4rem;">Total: $<%= Number(total).toFixed(2) %></h3>
+      <div class="cta-row" style="margin:0;">
+        <a class="btn btn-light" href="/shop">Continue Shopping</a>
+        <a class="btn" href="/shop/checkout">Proceed to Checkout</a>
+      </div>
+    </div>
+  <% } else { %>
+    <p style="color:var(--muted); font-size:1.1rem; margin-bottom:20px;">Your cart is currently empty.</p>
+    <a class="btn" href="/shop">Browse Products</a>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

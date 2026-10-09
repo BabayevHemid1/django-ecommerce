@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title: 'About | NovaShop' }) %>
+
+<section class="page-header">
+  <h1>About NovaShop</h1>
+  <p><%= site_settings.hero_subtitle || 'Production-ready e-commerce starter with auth, blog, contact, cart, checkout, API, and modular architecture.' %></p>
+</section>
+
+<div class="form-card" style="margin-top: 24px;">
+  <h2>Store Capabilities</h2>
+  <ul style="margin-top: 16px; line-height: 2;">
+    <li><strong>Product Catalog:</strong> Browse products by categories with real-time stock indicators.</li>
+    <li><strong>Shopping Cart & Checkout:</strong> Session-backed cart with instant totals and checkout processing.</li>
+    <li><strong>Order Management:</strong> Order confirmation with history view in customer dashboard.</li>
+    <li><strong>User Accounts:</strong> Authentication, session preservation, and personalized dashboard.</li>
+    <li><strong>Blog & Content:</strong> Store news, tutorials, and announcements.</li>
+    <li><strong>REST API:</strong> Full JSON endpoints for headless and multi-platform integrations.</li>
+  </ul>
+</div>
+
+<%- include('../partials/footer') %>

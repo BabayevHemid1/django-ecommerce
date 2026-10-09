@@ -1,0 +1,44 @@
+<%- include('../partials/header', { title: (product ? product.name : 'Product') + ' | NovaShop' }) %>
+
+<article class="detail-layout">
+  <div class="image-wrapper">
+    <% if (product.image) { %>
+      <img src="<%= product.image %>" alt="<%= product.name %>" class="product-image" style="width:100%;max-height:420px;object-fit:cover;border-radius:16px;">
+    <% } else { %>
+      <div class="image-placeholder">No Image Available</div>
+    <% } %>
+  </div>
+
+  <div class="product-info">
+    <% if (category) { %>
+      <span class="badge"><%= category.name %></span>
+    <% } %>
+
+    <h1 style="margin: 12px 0;"><%= product.name %></h1>
+
+    <p style="color: var(--muted); margin-bottom: 20px; font-size: 1.1rem;"><%= product.description %></p>
+
+    <h2 style="font-size: 2rem; color: #a78bfa; margin-bottom: 16px;">$<%= Number(product.price).toFixed(2) %></h2>
+
+    <% if (product.stock > 0) { %>
+      <p class="stock in-stock" style="color: #4ade80; margin-bottom: 24px;">In stock: <%= product.stock %> units available</p>
+    <% } else { %>
+      <p class="stock out-of-stock" style="color: #f87171; margin-bottom: 24px;">Currently out of stock</p>
+    <% } %>
+
+    <div class="cta-row">
+      <% if (product.stock > 0) { %>
+        <a class="btn" href="/shop/cart/add/<%= product.id %>">
+          Add to cart
+        </a>
+      <% } else { %>
+        <button class="btn btn-disabled" disabled style="opacity:0.5;cursor:not-allowed;">
+          Unavailable
+        </button>
+      <% } %>
+      <a class="btn btn-light" href="/shop">Back to catalog</a>
+    </div>
+  </div>
+</article>
+
+<%- include('../partials/footer') %>
